@@ -1,0 +1,135 @@
+/* 优惠券中心样式 */
+
+.page-volume {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* Tab 栏 */
+.tab-bar {
+  display: flex;
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: var(--font-md);
+  color: var(--color-text-hint);
+  border-bottom: 4rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  color: var(--color-accent);
+  font-weight: 600;
+  border-bottom-color: var(--color-accent);
+}
+
+/* 券列表 */
+.coupon-list {
+  padding: 20rpx 24rpx;
+}
+
+/* 券卡片 - 左右结构 */
+.coupon-card {
+  display: flex;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.coupon-left {
+  width: 220rpx;
+  background: linear-gradient(135deg, var(--color-accent), #FF8A50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 16rpx;
+  color: white;
+}
+
+.coupon-value {
+  display: flex;
+  align-items: baseline;
+}
+
+.coupon-symbol {
+  font-size: var(--font-md);
+  font-weight: bold;
+}
+
+.coupon-amount {
+  font-size: 56rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.coupon-condition {
+  font-size: var(--font-xs);
+  margin-top: 8rpx;
+  opacity: 0.85;
+}
+
+.coupon-right {
+  flex: 1;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.coupon-title-text {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.coupon-expiry {
+  font-size: var(--font-xs);
+  color: var(--color-text-hint);
+  margin: 8rpx 0;
+}
+
+/* 领取按钮 */
+.coupon-collect-btn {
+  align-self: flex-end;
+  background: var(--color-accent);
+  color: white;
+  font-size: var(--font-sm);
+  padding: 10rpx 28rpx;
+  border-radius: var(--radius-xl);
+  font-weight: 500;
+}
+
+.coupon-collect-btn:active {
+  opacity: 0.8;
+  transform: scale(0.96);
+}
+
+/* 状态标签 */
+.coupon-status-label {
+  align-self: flex-end;
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+  padding: 6rpx 20rpx;
+  border: 1rpx solid #DDD;
+  border-radius: var(--radius-xl);
+}
+
+/* 已使用/已过期的灰色效果 */
+.coupon-disabled {
+  opacity: 0.55;
+}
+
+.coupon-disabled .coupon-left {
+  background: linear-gradient(135deg, #AAA, #999);
+}

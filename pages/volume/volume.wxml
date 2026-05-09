@@ -1,0 +1,59 @@
+<view class="page-volume">
+  <!-- Tab 栏 -->
+  <view class="tab-bar">
+    <view wx:for="{{tabs}}" wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="{{item.key}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading-tip">加载中...</view>
+
+  <!-- 可领取列表 -->
+  <view wx:elif="{{activeTab === 'available'}}" class="coupon-list">
+    <view wx:if="{{availableList.length === 0}}" class="empty-state">
+      <text class="empty-state-emoji">🎫</text>
+      <text class="empty-state-text">暂无可领取的优惠券</text>
+    </view>
+    <view wx:for="{{availableList}}" wx:key="id" class="coupon-card">
+      <view class="coupon-left">
+        <view class="coupon-value">
+          <text wx:if="{{item.type !== 'free_delivery'}}" class="coupon-symbol">¥</text>
+          <text class="coupon-amount">{{item.type === 'free_delivery' ? '免配送' : item.value}}</text>
+        </view>
+        <text class="coupon-condition">{{item.desc}}</text>
+      </view>
+      <view class="coupon-right">
+        <text class="coupon-title-text">{{item.title}}</text>
+        <text class="coupon-expiry">有效期至 {{item.expiry}}</text>
+        <view class="coupon-collect-btn" bindtap="collectCoupon" data-id="{{item.id}}">立即领取</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的券包 -->
+  <view wx:elif="{{activeTab === 'mine'}}" class="coupon-list">
+    <view wx:if="{{myList.length === 0}}" class="empty-state">
+      <text class="empty-state-emoji">🎫</text>
+      <text class="empty-state-text">还没有优惠券，去领取吧</text>
+    </view>
+    <view wx:for="{{myList}}" wx:key="id"
+      class="coupon-card {{item.used || item.isExpired ? 'coupon-disabled' : ''}}">
+      <view class="coupon-left">
+        <view class="coupon-value">
+          <text wx:if="{{item.type !== 'free_delivery'}}" class="coupon-symbol">¥</text>
+          <text class="coupon-amount">{{item.type === 'free_delivery' ? '免配送' : item.value}}</text>
+        </view>
+        <text class="coupon-condition">{{item.desc}}</text>
+      </view>
+      <view class="coupon-right">
+        <text class="coupon-title-text">{{item.title}}</text>
+        <text class="coupon-expiry">有效期至 {{item.expiry}}</text>
+        <view class="coupon-status-label">
+          {{item.used ? '已使用' : item.isExpired ? '已过期' : '未使用'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

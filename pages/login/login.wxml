@@ -1,0 +1,30 @@
+<view class="page-login">
+  <!-- 品牌区域 -->
+  <view class="brand-area">
+    <view class="brand-logo">🍳</view>
+    <text class="brand-name">早餐配送</text>
+    <text class="brand-slogan">新鲜美味，准时送达</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="form-item">
+      <text class="form-emoji">😊</text>
+      <input class="login-input" placeholder="请输入昵称（选填）"
+        value="{{nickName}}" bindinput="onNickNameInput" />
+    </view>
+
+    <!-- 协议勾选 -->
+    <view class="agreement-row" bindtap="toggleAgreement">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        {{agreed ? '✓' : ''}}
+      </view>
+      <text class="agreement-text">
+        我已阅读并同意 <text class="link">《用户协议》</text> 和 <text class="link">《隐私政策》</text>
+      </text>
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="login-btn" bindtap="handleLogin">登录</view>
+  </view>
+</view>

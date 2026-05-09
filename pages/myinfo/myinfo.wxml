@@ -1,0 +1,58 @@
+<view class="page-myinfo">
+  <!-- 头部用户卡片 -->
+  <view class="user-header">
+    <view wx:if="{{isLoggedIn && userInfo}}" class="user-info">
+      <image wx:if="{{userInfo.avatarImage}}" src="{{userInfo.avatarImage}}" mode="aspectFill" class="user-avatar-img" />
+      <view wx:else class="user-avatar">{{userInfo.avatarEmoji}}</view>
+      <view class="user-meta">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <view class="user-level">
+          <text class="level-badge">{{userInfo.levelName}}</text>
+          <text class="user-points">积分 {{userInfo.points}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="user-info" bindtap="toLogin">
+      <view class="user-avatar">👤</view>
+      <view class="user-meta">
+        <text class="user-name">登录 / 注册</text>
+        <text class="user-hint">登录后享受更多优惠</text>
+      </view>
+      <text class="user-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="card order-shortcuts">
+    <view class="shortcuts-header">
+      <text class="shortcuts-title">我的订单</text>
+      <view class="shortcuts-all" bindtap="goToOrder">
+        <text>全部订单</text>
+        <text class="shortcuts-arrow">›</text>
+      </view>
+    </view>
+    <view class="shortcuts-grid">
+      <view wx:for="{{orderShortcuts}}" wx:key="key" class="shortcut-item" bindtap="goToOrderTab" data-tab="{{item.key}}">
+        <text class="shortcut-emoji">{{item.emoji}}</text>
+        <text class="shortcut-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <view wx:for="{{menuList}}" wx:key="title" class="menu-item"
+      bindtap="onMenuTap" data-idx="{{index}}">
+      <view class="menu-left">
+        <text class="menu-emoji">{{item.emoji}}</text>
+        <text class="menu-title">{{item.title}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view wx:if="{{isLoggedIn}}" class="logout-area">
+    <view class="logout-btn" bindtap="handleLogout">退出登录</view>
+  </view>
+</view>

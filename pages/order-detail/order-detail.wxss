@@ -1,0 +1,137 @@
+/* 订单详情页样式 */
+
+.page-order-detail {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: 140rpx;
+}
+
+/* 状态头 */
+.status-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
+
+.status-header.status-cancelled {
+  background: linear-gradient(135deg, #999, #777);
+}
+
+.status-header.status-delivering {
+  background: linear-gradient(135deg, #4CAF50, #388E3C);
+}
+
+.status-emoji { font-size: 64rpx; margin-bottom: 12rpx; }
+.status-text { font-size: var(--font-xl); font-weight: bold; color: #3D2E00; }
+.status-cancelled .status-text { color: white; }
+.status-delivering .status-text { color: white; }
+
+/* 区块 */
+.detail-section {
+  margin: 20rpx 24rpx;
+  padding: 28rpx;
+}
+
+.detail-section .section-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  color: var(--color-text);
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+}
+
+.rest-image-detail {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-sm);
+  margin-right: 16rpx;
+  background: var(--color-bg);
+}
+
+.rest-emoji { font-size: 40rpx; margin-right: 12rpx; }
+.rest-name { font-size: var(--font-lg); font-weight: 500; }
+
+/* 商品行 */
+.item-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.item-image-detail {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  background: var(--color-bg);
+}
+
+.item-name { flex: 1; font-size: var(--font-md); }
+.item-qty { margin: 0 20rpx; color: var(--color-text-hint); font-size: var(--font-sm); }
+.item-price { font-size: var(--font-md); }
+
+/* 费用行 */
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+.total-row {
+  border-top: 1rpx solid var(--color-border);
+  padding-top: 16rpx;
+  margin-top: 8rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 信息行 */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  font-size: var(--font-sm);
+}
+
+.info-label { color: var(--color-text-hint); }
+
+/* 底部操作 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 24rpx;
+  padding: 20rpx 32rpx;
+  background: var(--color-bg-white);
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.action-btn-outline, .action-btn-solid {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: var(--radius-xl);
+  font-size: var(--font-md);
+  font-weight: 500;
+}
+
+.action-btn-outline {
+  border: 2rpx solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.action-btn-solid {
+  background: var(--color-accent);
+  color: white;
+}

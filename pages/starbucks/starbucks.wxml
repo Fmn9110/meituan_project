@@ -1,0 +1,58 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="top-swiper" autoplay circular>
+    <swiper-item wx:for="{{bannerList}}" wx:key="id">
+      <image src="{{item.imgUrl}}" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <view class="main-content">
+    <!-- 左侧分类导航 -->
+    <scroll-view class="category-nav" scroll-y>
+      <view wx:for="{{categories}}" wx:key="id" class="nav-item {{activeCategory === item.id ? 'active' : ''}}" bindtap="switchCategory" data-id="{{item.id}}">
+        <image class="nav-img" src="{{item.navImgUrl}}" mode="aspectFit"></image>
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧全部商品列表 -->
+    <scroll-view class="goods-list" scroll-y scroll-into-view="{{scrollIntoView}}">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="category-section" id="category-{{item.id}}">
+          <view class="category-title">{{item.name}}</view>
+          <block wx:for="{{item.goods}}" wx:key="id">
+            <view class="goods-item">
+              <!-- 商品图片 -->
+              <image class="goods-img" src="{{item.imgUrl}}" mode="aspectFill"></image>
+              <!-- 商品信息 -->
+              <view class="goods-info">
+                <view class="row">
+                  <text class="goods-name">{{item.name}}</text>
+                  <text class="goods-sales">销量：{{item.sales}}</text>
+                </view>
+
+                <view class="row">
+                  <text class="goods-price">￥{{item.price}}</text>
+                  <view class="action-box">
+                    <view class="btn-minus">-</view>
+                    <text class="quantity">{{item.quantity}}</text>
+                    <view class="btn-plus"  data-type="plus">+</view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车 -->
+  <view class="cart-bar">
+    <view class="cart-info">
+      <text class="total-quantity">5件</text>
+      <text class="total-price">￥74.00</text>
+    </view>
+    <view class="btn-submit" bindtap="goToPayment">去结算</view>
+  </view>
+</view>

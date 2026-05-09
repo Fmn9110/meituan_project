@@ -1,0 +1,191 @@
+/* 个人中心页样式 */
+
+.page-myinfo {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* 头部用户卡片 */
+.user-header {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  padding: 60rpx 32rpx 80rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.user-avatar-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.8);
+}
+
+.user-meta {
+  flex: 1;
+}
+
+.user-name {
+  font-size: var(--font-xl);
+  font-weight: bold;
+  color: #3D2E00;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-level {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.level-badge {
+  background: rgba(255,255,255,0.5);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-xl);
+  font-size: var(--font-xs);
+  color: #6D5600;
+  font-weight: 500;
+}
+
+.user-points {
+  font-size: var(--font-sm);
+  color: #6D5600;
+}
+
+.user-hint {
+  font-size: var(--font-sm);
+  color: #8A6D00;
+  display: block;
+}
+
+.user-arrow {
+  font-size: 40rpx;
+  color: #8A6D00;
+}
+
+/* 订单快捷入口 */
+.order-shortcuts {
+  margin: -40rpx 24rpx 20rpx;
+  padding: 28rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.shortcuts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.shortcuts-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+}
+
+.shortcuts-all {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+}
+
+.shortcuts-arrow {
+  font-size: 28rpx;
+  margin-left: 4rpx;
+}
+
+.shortcuts-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.shortcut-emoji {
+  font-size: 44rpx;
+}
+
+.shortcut-name {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 功能菜单 */
+.menu-card {
+  margin: 0 24rpx 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-emoji {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-title {
+  font-size: var(--font-md);
+  color: var(--color-text);
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: var(--color-text-hint);
+}
+
+/* 退出登录 */
+.logout-area {
+  padding: 40rpx 24rpx;
+}
+
+.logout-btn {
+  text-align: center;
+  padding: 24rpx;
+  background: var(--color-bg-white);
+  border: 2rpx solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-md);
+}
+
+.logout-btn:active {
+  background: var(--color-danger-bg);
+}

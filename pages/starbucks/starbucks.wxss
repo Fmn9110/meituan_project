@@ -1,0 +1,194 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.top-swiper {
+  width: 100%;
+  height: 300rpx;
+}
+
+.top-swiper image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 主体内容：左右布局 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+/* 左侧分类导航 */
+.category-nav {
+  width: 30%;
+  max-width: 50%;
+  background: #f8f8f8;
+  padding: 20rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.nav-item {
+  padding: 20rpx;
+  border-bottom: 1rpx solid #ddd;
+  font-size: 28rpx;
+  color: rgb(235, 100, 100);
+  text-align: center;
+  background: #f1eeee;
+}
+
+.nav-item.active {
+  background: #f8f8f8;
+  color: rgb(211, 71, 71);
+}
+.nav-img {
+  display: block;
+  width: 100%;
+  height: 50rpx;  
+  margin-bottom: 10rpx;
+  object-fit: contain;
+}
+
+
+/* 右侧商品列表 */
+.goods-list {
+  flex: 1;
+  background: #fff;
+  padding: 20rpx;
+  box-sizing: border-box;
+  padding-bottom: 120rpx;
+  overflow-y: auto;
+}
+
+/* 分类区域标题 */
+.category-section {
+  margin-bottom: 30rpx;
+  width: 500rpx;
+ 
+}
+
+.category-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+/* 商品盒子 */
+.goods-item {
+  background: #fff;
+  display: flex;
+  margin-bottom: 20rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* 商品图片 */
+.goods-img {
+  width: 200rpx;
+  height: 200rpx;
+  flex-shrink: 0;
+}
+
+/* 商品信息区域 */
+.goods-info {
+  flex: 1;
+  padding: 35rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.goods-sales {
+  margin-left: 5rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.goods-price {
+  font-size: 28rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+/* 数量操作区域 */
+.action-box {
+  display: flex;
+  align-items: center;
+}
+
+.btn-minus, .btn-plus {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background: #f8f8f8;
+  text-align: center;
+  line-height: 50rpx;
+  font-size: 28rpx;
+}
+
+.btn-plus {
+  background: #e64340;
+  color: #fff;
+}
+
+.quantity {
+  margin: 0 20rpx;
+  font-size: 28rpx;
+}
+
+/* 底部购物车 */
+.cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.cart-info {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-quantity {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-price {
+  color: #e64340;
+  font-size: 36rpx;
+  margin-left: 20rpx;
+}
+
+.btn-submit {
+  background: #e64340;
+  color: #fff;
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}

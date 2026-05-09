@@ -1,0 +1,181 @@
+/**
+ * 全局设计系统
+ * 基于暖黄色调的商业化配色方案
+ */
+
+page {
+  --color-primary: #FFC640;
+  --color-primary-dark: #F5A623;
+  --color-primary-light: #FFE082;
+  --color-accent: #FF6B35;
+  --color-accent-light: #FFF3E0;
+  --color-success: #4CAF50;
+  --color-success-bg: #E8F5E9;
+  --color-warning: #FF9800;
+  --color-warning-bg: #FFF3E0;
+  --color-danger: #F44336;
+  --color-danger-bg: #FFEBEE;
+
+  --color-text: #333333;
+  --color-text-secondary: #666666;
+  --color-text-hint: #999999;
+  --color-text-white: #FFFFFF;
+
+  --color-bg: #F5F5F5;
+  --color-bg-white: #FFFFFF;
+  --color-border: #EEEEEE;
+
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 40rpx;
+  --radius-round: 50%;
+
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
+
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-md: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-xxl: 44rpx;
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 48rpx;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+/* 公共容器 */
+.container {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* emoji 图标容器 */
+.emoji-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-round);
+  background: var(--color-accent-light);
+  flex-shrink: 0;
+}
+
+.emoji-icon-sm {
+  width: 64rpx;
+  height: 64rpx;
+  font-size: 32rpx;
+}
+
+.emoji-icon-md {
+  width: 88rpx;
+  height: 88rpx;
+  font-size: 44rpx;
+}
+
+.emoji-icon-lg {
+  width: 120rpx;
+  height: 120rpx;
+  font-size: 56rpx;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  margin-right: var(--space-xs);
+}
+
+.tag-primary {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.tag-accent {
+  background: #FFECE5;
+  color: var(--color-accent);
+}
+
+.tag-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+/* 价格样式 */
+.price {
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+.price-original {
+  color: var(--color-text-hint);
+  text-decoration: line-through;
+  font-size: var(--font-sm);
+  margin-left: 8rpx;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 文字截断 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 60rpx;
+}
+
+.empty-state-emoji {
+  font-size: 100rpx;
+  margin-bottom: var(--space-lg);
+}
+
+.empty-state-text {
+  color: var(--color-text-hint);
+  font-size: var(--font-md);
+}
+
+/* 卡片通用样式 */
+.card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background: var(--color-border);
+}
+
+/* 加载提示 */
+.loading-tip {
+  text-align: center;
+  padding: var(--space-lg);
+  color: var(--color-text-hint);
+  font-size: var(--font-sm);
+}

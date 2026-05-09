@@ -1,0 +1,95 @@
+<view class="page-home">
+  <!-- 顶部：地址 + 搜索 -->
+  <view class="top-bar">
+    <view class="location-bar" bindtap="goToLocation">
+      <text class="loc-emoji">📍</text>
+      <text class="loc-text text-ellipsis">{{currentAddress}}</text>
+      <text class="loc-arrow">›</text>
+    </view>
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索商家或菜品"
+        value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+      <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="onClearSearch">✕</view>
+    </view>
+  </view>
+
+  <!-- Banner 轮播 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular
+    indicator-active-color="#FFC640">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item" style="background:{{item.color}}">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="banner-image" />
+        <text wx:else class="banner-text">{{item.text}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类宫格 -->
+  <swiper class="category-swiper" indicator-dots
+    indicator-active-color="#FFC640">
+    <swiper-item wx:for="{{categoryPages}}" wx:key="index" wx:for-index="pageIdx">
+      <view class="category-grid">
+        <view class="category-item" wx:for="{{item}}" wx:key="id" wx:for-item="cat">
+          <image wx:if="{{cat.image}}" src="{{cat.image}}" mode="aspectFit" class="category-image" />
+          <view wx:else class="emoji-icon emoji-icon-md">{{cat.emoji}}</view>
+          <text class="category-name">{{cat.name}}</text>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 排序栏 -->
+  <view class="sort-bar">
+    <view class="sort-label">附近商家</view>
+    <view class="sort-options">
+      <view wx:for="{{sortOptions}}" wx:key="key"
+        class="sort-option {{currentSort === item.key ? 'active' : ''}}"
+        bindtap="onSortChange" data-sort="{{item.key}}">
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 商家列表 -->
+  <view class="restaurant-list">
+    <view wx:if="{{isLoading}}" class="loading-tip">加载中...</view>
+
+    <view wx:elif="{{restaurants.length === 0}}" class="empty-state">
+      <text class="empty-state-emoji">🔍</text>
+      <text class="empty-state-text">没有找到相关商家</text>
+    </view>
+
+    <block wx:else>
+      <view wx:for="{{restaurants}}" wx:key="id"
+        class="restaurant-card card" bindtap="navigateToDetail" data-id="{{item.id}}">
+        <view class="rest-content">
+          <!-- 商家 Logo -->
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="rest-image" />
+          <view wx:else class="rest-logo emoji-icon emoji-icon-lg">{{item.emoji}}</view>
+          <!-- 商家信息 -->
+          <view class="rest-info">
+            <view class="rest-name-row">
+              <text class="rest-name text-ellipsis">{{item.name}}</text>
+              <text wx:if="{{!item.isOpen}}" class="rest-closed">休息中</text>
+            </view>
+            <view class="rest-rating-row">
+              <text class="rest-stars">{{item.stars}}</text>
+              <text class="rest-sales">月售{{item.monthlySales}}单</text>
+            </view>
+            <view class="rest-tags">
+              <text wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tagItem" class="tag tag-accent">{{tagItem}}</text>
+            </view>
+            <view class="rest-bottom-row">
+              <text class="rest-price-info">起送¥{{item.minPrice}} | 配送¥{{item.deliveryFee}}</text>
+              <view class="rest-delivery">
+                <text class="rest-distance">{{item.distance}}</text>
+                <text class="rest-time">{{item.deliveryTime}}分钟</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+<view class="page-order">
+  <!-- Tab 栏 -->
+  <view class="tab-bar">
+    <view wx:for="{{tabs}}" wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="{{item.key}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{isLoading}}" class="loading-tip">加载中...</view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{orderList.length === 0}}" class="empty-state">
+    <text class="empty-state-emoji">📋</text>
+    <text class="empty-state-text">暂无订单</text>
+  </view>
+
+  <!-- 订单列表 -->
+  <view wx:else class="order-list">
+    <view wx:for="{{orderList}}" wx:key="id" class="order-card card" bindtap="viewDetail" data-idx="{{index}}">
+      <!-- 卡片头部 -->
+      <view class="order-card-header">
+        <view class="order-store-info">
+          <image wx:if="{{item.restaurantImage}}" src="{{item.restaurantImage}}" mode="aspectFill" class="order-store-image" />
+          <text wx:else class="order-store-emoji">{{item.restaurantEmoji}}</text>
+          <text class="order-store-name text-ellipsis">{{item.restaurantName}}</text>
+        </view>
+        <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+
+      <!-- 商品概要 -->
+      <view class="order-items-summary">
+        <view wx:for="{{item.items}}" wx:key="name" wx:for-item="good" class="order-good-row">
+          <text class="order-good-name text-ellipsis">{{good.name}}</text>
+          <text class="order-good-qty">×{{good.quantity}}</text>
+          <text class="order-good-price">¥{{good.price}}</text>
+        </view>
+      </view>
+
+      <!-- 卡片底部 -->
+      <view class="order-card-footer">
+        <text class="order-time">{{item.createTime}}</text>
+        <view class="order-total">
+          <text class="order-total-label">实付 </text>
+          <text class="price">¥{{item.actualPrice}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="order-actions" catchtap="">
+        <view wx:if="{{item.status === 'completed'}}" class="order-action-btn accent"
+          catchtap="reorder" data-idx="{{index}}">再来一单</view>
+        <view wx:if="{{item.status === 'pending_accept' || item.status === 'delivering'}}"
+          class="order-action-btn outline" catchtap="openToCancel" data-idx="{{index}}">取消订单</view>
+      </view>
+    </view>
+  </view>
+</view>

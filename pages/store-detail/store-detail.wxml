@@ -1,0 +1,110 @@
+<view class="page-store" wx:if="{{!isLoading}}">
+  <!-- 店铺头部信息 -->
+  <view class="store-header">
+    <image wx:if="{{restaurant.image}}" src="{{restaurant.image}}" mode="aspectFill" class="store-image" />
+    <view wx:else class="store-avatar emoji-icon emoji-icon-lg">{{restaurant.emoji}}</view>
+    <view class="store-meta">
+      <text class="store-name">{{restaurant.name}}</text>
+      <view class="store-rating-row">
+        <text class="store-stars">{{restaurant.stars}}</text>
+        <text class="store-sales">月售{{restaurant.monthlySales}}单</text>
+      </view>
+      <view class="store-delivery-info">
+        起送¥{{restaurant.minPrice}} | 配送¥{{restaurant.deliveryFee}} | {{restaurant.deliveryTime}}分钟
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告 -->
+  <view wx:if="{{restaurant.announcement}}" class="store-notice">
+    <text class="notice-icon">📢</text>
+    <text class="notice-text text-ellipsis">{{restaurant.announcement}}</text>
+  </view>
+
+  <!-- 主体：左分类 + 右商品 -->
+  <view class="main-content">
+    <!-- 左侧分类 -->
+    <scroll-view class="side-nav" scroll-y>
+      <view wx:for="{{categories}}" wx:key="id"
+        class="nav-item {{activeCategory === item.id ? 'active' : ''}}"
+        bindtap="switchCategory" data-id="{{item.id}}">
+        <text class="nav-emoji">{{item.emoji}}</text>
+        <text class="nav-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品 -->
+    <scroll-view class="goods-scroll" scroll-y scroll-into-view="{{scrollIntoView}}">
+      <block wx:for="{{categories}}" wx:key="id" wx:for-index="catIdx">
+        <view class="goods-section" id="cat-{{item.id}}">
+          <view class="section-title">{{item.name}}</view>
+          <view wx:for="{{item.goods}}" wx:key="id" wx:for-item="goods" wx:for-index="goodsIdx"
+            class="goods-item">
+            <image wx:if="{{goods.image}}" src="{{goods.image}}" mode="aspectFill" class="goods-image" />
+            <view wx:else class="goods-emoji">{{goods.emoji}}</view>
+            <view class="goods-info">
+              <text class="goods-name">{{goods.name}}</text>
+              <text wx:if="{{goods.desc}}" class="goods-desc text-ellipsis">{{goods.desc}}</text>
+              <view class="goods-bottom">
+                <view class="goods-price-row">
+                  <text class="price">¥{{goods.price}}</text>
+                  <text wx:if="{{goods.originalPrice}}" class="price-original">¥{{goods.originalPrice}}</text>
+                </view>
+                <view class="goods-action">
+                  <view wx:if="{{goods.quantity > 0}}" class="btn-minus"
+                    bindtap="onRemoveItem" data-cat-idx="{{catIdx}}" data-goods-idx="{{goodsIdx}}">−</view>
+                  <text wx:if="{{goods.quantity > 0}}" class="goods-qty">{{goods.quantity}}</text>
+                  <view class="btn-plus"
+                    bindtap="onAddItem" data-cat-idx="{{catIdx}}" data-goods-idx="{{goodsIdx}}">+</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view style="height:120rpx;"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 购物车弹出层遮罩 -->
+  <view wx:if="{{showCartPopup}}" class="cart-mask" bindtap="closeCartPopup"></view>
+
+  <!-- 购物车弹出层 -->
+  <view class="cart-popup {{showCartPopup ? 'show' : ''}}">
+    <view class="cart-popup-header">
+      <text class="cart-popup-title">已选商品</text>
+      <view class="cart-clear" bindtap="clearCart">🗑️ 清空</view>
+    </view>
+    <scroll-view class="cart-popup-list" scroll-y>
+      <view wx:for="{{cart.itemList}}" wx:key="id" class="cart-popup-item">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="cart-item-image" />
+        <text wx:else class="cart-item-emoji">{{item.emoji}}</text>
+        <text class="cart-item-name">{{item.name}}</text>
+        <text class="cart-item-price price">¥{{item.price}}</text>
+        <text class="cart-item-qty">×{{item.quantity}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar safe-area-bottom">
+    <view class="cart-left" bindtap="toggleCartPopup">
+      <view class="cart-icon-wrap">
+        <text class="cart-icon">🛒</text>
+        <text wx:if="{{cart.totalCount > 0}}" class="cart-badge">{{cart.totalCount}}</text>
+      </view>
+      <view class="cart-price-area">
+        <text wx:if="{{cart.totalCount > 0}}" class="cart-total-price">¥{{cart.totalPrice}}</text>
+        <text wx:else class="cart-empty-text">未选购商品</text>
+      </view>
+    </view>
+    <view class="cart-submit-btn {{cart.totalCount > 0 ? '' : 'disabled'}}" bindtap="goToPayment">
+      去结算
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view wx:if="{{isLoading}}" class="loading-tip" style="padding-top:300rpx;">
+  <text>加载中...</text>
+</view>

@@ -1,0 +1,164 @@
+/* 支付页样式 */
+
+.page-payment {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: 20rpx 24rpx;
+  padding-bottom: 160rpx;
+}
+
+.card-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  color: var(--color-text);
+}
+
+/* 地址卡片 */
+.address-card { padding: 28rpx; }
+
+.address-info, .address-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.address-main {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.address-emoji { font-size: 36rpx; margin-right: 12rpx; margin-top: 4rpx; }
+
+.address-detail { flex: 1; }
+
+.address-name-phone {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.address-name { font-weight: 600; font-size: var(--font-md); }
+.address-phone { font-size: var(--font-sm); color: var(--color-text-secondary); }
+.address-text { font-size: var(--font-sm); color: var(--color-text-hint); }
+.address-arrow { font-size: 36rpx; color: var(--color-text-hint); }
+.address-empty { color: var(--color-text-hint); font-size: var(--font-md); padding: 16rpx 0; }
+
+/* 商家卡片 */
+.store-card {
+  padding: 24rpx 28rpx;
+  display: flex;
+  align-items: center;
+}
+
+.store-emoji-small { font-size: 36rpx; margin-right: 12rpx; }
+.store-name-small { font-size: var(--font-lg); font-weight: 500; }
+
+/* 商品列表 */
+.goods-card { padding: 28rpx; }
+
+.goods-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.goods-image-pay {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+  background: var(--color-bg);
+}
+
+.goods-emoji-mini { font-size: 28rpx; margin-right: 10rpx; }
+.goods-name-pay { flex: 1; font-size: var(--font-md); max-width: 300rpx; }
+.goods-qty-pay { margin: 0 16rpx; color: var(--color-text-hint); font-size: var(--font-sm); }
+.goods-subtotal { font-size: var(--font-md); }
+
+/* 优惠券 */
+.coupon-card { padding: 28rpx; }
+
+.coupon-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.coupon-option-left { display: flex; align-items: center; gap: 10rpx; font-size: var(--font-md); }
+
+.coupon-check {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #DDD;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  color: white;
+}
+
+.coupon-check.checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* 备注 */
+.remark-card { padding: 28rpx; }
+
+.remark-input {
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: 16rpx;
+  font-size: var(--font-sm);
+}
+
+/* 费用明细 */
+.fee-card { padding: 28rpx; }
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+.discount-row { color: var(--color-success); }
+
+/* 底部支付栏 */
+.pay-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  background: var(--color-bg-white);
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.pay-total {
+  display: flex;
+  align-items: baseline;
+}
+
+.pay-label { font-size: var(--font-md); color: var(--color-text-secondary); }
+.pay-amount { font-size: var(--font-xxl); }
+
+.pay-submit-btn {
+  background: var(--color-accent);
+  color: white;
+  padding: 20rpx 60rpx;
+  border-radius: var(--radius-xl);
+  font-size: var(--font-lg);
+  font-weight: 600;
+}

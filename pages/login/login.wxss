@@ -1,0 +1,117 @@
+/* 登录页样式 */
+
+.page-login {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-light) 40%, var(--color-bg) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 品牌区域 */
+.brand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 160rpx;
+  margin-bottom: 80rpx;
+}
+
+.brand-logo {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.brand-name {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #3D2E00;
+  margin-bottom: 12rpx;
+}
+
+.brand-slogan {
+  font-size: var(--font-md);
+  color: #8A6D00;
+}
+
+/* 登录表单 */
+.login-form {
+  width: 85%;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: 48rpx 40rpx;
+  box-shadow: var(--shadow-lg);
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.form-emoji {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.login-input {
+  flex: 1;
+  font-size: var(--font-md);
+}
+
+/* 协议勾选 */
+.agreement-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40rpx;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #CCC;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: white;
+  margin-right: 12rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.agreement-text {
+  font-size: var(--font-sm);
+  color: var(--color-text-hint);
+  line-height: 1.6;
+}
+
+.link {
+  color: var(--color-accent);
+}
+
+/* 登录按钮 */
+.login-btn {
+  text-align: center;
+  padding: 28rpx;
+  background: linear-gradient(135deg, var(--color-accent), #FF8A50);
+  color: white;
+  border-radius: var(--radius-xl);
+  font-size: var(--font-xl);
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.3);
+}
+
+.login-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

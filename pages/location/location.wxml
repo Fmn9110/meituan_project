@@ -1,0 +1,81 @@
+<view class="page-location">
+  <!-- 标题 -->
+  <view class="page-title">
+    <text>{{isSelectMode ? '选择收货地址' : '地址管理'}}</text>
+  </view>
+
+  <!-- 地址列表 -->
+  <view wx:if="{{addressList.length > 0}}" class="address-list">
+    <view wx:for="{{addressList}}" wx:key="id" class="address-item card"
+      bindtap="selectAddress" data-idx="{{index}}">
+      <view class="addr-main">
+        <view class="addr-tag-icon">
+          {{item.tag === '家' ? '🏠' : item.tag === '公司' ? '🏢' : item.tag === '学校' ? '🎓' : '📍'}}
+        </view>
+        <view class="addr-info">
+          <view class="addr-name-phone">
+            <text class="addr-name">{{item.name}}</text>
+            <text class="addr-phone">{{item.phone}}</text>
+            <text wx:if="{{item.isDefault}}" class="tag tag-accent">默认</text>
+          </view>
+          <text class="addr-detail text-ellipsis">{{item.address}}</text>
+        </view>
+      </view>
+      <view class="addr-actions" catchtap="">
+        <view wx:if="{{!item.isDefault}}" class="addr-action-btn"
+          catchtap="setDefault" data-idx="{{index}}">设为默认</view>
+        <view class="addr-action-btn danger"
+          catchtap="deleteAddress" data-idx="{{index}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="empty-state-emoji">📍</text>
+    <text class="empty-state-text">暂无收货地址</text>
+  </view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn-area">
+    <view class="add-btn" bindtap="toggleAddForm">
+      <text>➕ 新增收货地址</text>
+    </view>
+  </view>
+
+  <!-- 新增表单弹出层 -->
+  <view wx:if="{{showAddForm}}" class="form-mask" bindtap="toggleAddForm"></view>
+  <view class="form-popup {{showAddForm ? 'show' : ''}}">
+    <view class="form-header">
+      <text class="form-title">新增地址</text>
+      <text class="form-close" bindtap="toggleAddForm">✕</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">联系人</text>
+      <input class="form-input" placeholder="请输入姓名" value="{{newAddress.name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">手机号</text>
+      <input class="form-input" placeholder="请输入手机号" type="number" maxlength="11"
+        value="{{newAddress.phone}}" bindinput="onPhoneInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">详细地址</text>
+      <input class="form-input" placeholder="请输入详细地址" value="{{newAddress.address}}" bindinput="onAddressInput" />
+      <view class="form-location-btn" bindtap="useWxLocation">📍 定位</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">标签</text>
+      <view class="tag-options">
+        <view wx:for="{{tagOptions}}" wx:key="*this"
+          class="tag-option {{newAddress.tag === item ? 'active' : ''}}"
+          bindtap="onTagSelect" data-tag="{{item}}">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="form-submit" bindtap="saveNewAddress">保存地址</view>
+  </view>
+</view>
